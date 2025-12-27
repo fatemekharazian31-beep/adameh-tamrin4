@@ -20,6 +20,7 @@ export class BooksService {
   add(item:bookItem){
     this.data.push(item);
   }
+  
   edit(item:bookItem) {
     const index=this.data.findIndex(b=>b.id==item.id);
     if(index!=-1) {
@@ -29,4 +30,8 @@ export class BooksService {
       this.data[index].price=item.price;
     }
   }
-}
+   remove(item:bookItem) {
+      this.data=this.data.filter(b=>b.id!=item.id);
+    }
+  }
+

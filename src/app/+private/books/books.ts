@@ -17,6 +17,9 @@ save() {
   else if(this.state=='edit') {
   this.booksService.add(this.item);
   }
+  else if(this.state=='remove') {
+  this.booksService.add(this.item);
+  }
   this.dataRefresh();
   this.state='list';
 }
@@ -46,6 +49,10 @@ add() {
 edit(book:bookItem){
   this.item={...book};
   this.state='edit';
+}
+remove(book: bookItem){
+  this.item={...book};
+  this.state='remove';
 }
 cancel(){
   this.state='list';
