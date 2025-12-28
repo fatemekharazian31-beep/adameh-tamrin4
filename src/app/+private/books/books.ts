@@ -15,10 +15,10 @@ save() {
   this.booksService.add(this.item);
   }
   else if(this.state=='edit') {
-  this.booksService.add(this.item);
+  this.booksService.edit(this.item);
   }
   else if(this.state=='remove') {
-  this.booksService.add(this.item);
+  this.booksService.remove(this.item);
   }
   this.dataRefresh();
   this.state='list';

@@ -1,0 +1,26 @@
+.primary{
+    background-color: rgba(215, 141, 172, 0.986);
+    color: black;
+    padding: 0.5em;
+    border-radius: 0.4em;
+    border: none;
+    margin: 0.3em;
+}
+table{
+    width: 70%;
+    border-collapse: collapse;
+    th{
+        background-color: rgb(177, 65, 133);
+        color: black;
+    }
+   // th{
+        border-top: 1px solid rgba(148, 81, 133, 0.986);
+   // }
+      tr:nth-of-type(2n){
+        background-color: rgba(253, 172, 230, 0.986);
+      
+    }
+}
+.ghofl{
+background-color: rgb(249, 204, 228);
+}

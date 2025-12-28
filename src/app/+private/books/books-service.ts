@@ -6,10 +6,10 @@ import { bookItem } from './books';
 })
 export class BooksService {
    private data:bookItem[]=[
-  {id:1,title:'c++',writer:'اون',publisher:'اونا'},
-  {id:2,title:'پایگاه داده',writer:'اون',publisher:'اونا'},
-  {id:3,title:'مبتنی بر وب',writer:'اون',publisher:'اونا',price:900000},
-  {id:4,title:'برنامه نویسی',writer:'اون',publisher:'اونا',price: 2340000 },
+  {id:1,title:'هنر حرفه ای غر زدن',writer:'اعتراض الدوله',publisher:'همینی که هست',price:678900000},
+  {id:2,title:'شاخ بازی های روزمره',writer:'دکتر جدی نگیر',publisher:'چاپخانه لبخند اجباری',price:890000000},
+  {id:3,title:'بقا در جمع فامیل فضول',writer:'نجات یافته باشی',publisher:'حسرت',price:978540000000},
+  {id:4,title:'لجبازی کاربردی',writer:'اصراریان',publisher:'همیشه حق با منه',price: 23477000000 },
   ];
   // تابعی که لیست کتاب هارا تحویل می دهد
   // فعلا با داده ماک کار می کند در آینده باید از بک اند داده دریافت کند
