@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BooksService } from './books-service';
 import { inject } from '@angular/core';
+import { Thing } from '../../+public/+shared/+base/base-thing';
 
 @Component({
   selector: 'app-books',
@@ -58,8 +59,7 @@ cancel(){
   this.state='list';
 }
 }
-export interface bookItem{
-  id?:number;
+export interface bookItem extends Thing{
   title:string;
   writer:string;
   publisher:string;

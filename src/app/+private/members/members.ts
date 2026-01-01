@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MembersService} from './members-service';
+import { Thing } from '../../+public/+shared/+base/base-thing';
 
 @Component({
   selector: 'app-members',
@@ -62,8 +63,7 @@ cancel(){
   this.state='list';
 }
 }
-export interface membersitem{
-  id:number;
+export interface membersitem extends Thing{
   name:string;
   family:string;
   tel:string;
