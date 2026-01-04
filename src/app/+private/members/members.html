@@ -1,43 +1,14 @@
-@if (state=='list') {
-<button (click)="add()" class="primary"> افزودن </button>
-<table>
-    <thead>
-        <tr>
-            <th> شناسه</th>
-            <th> نام </th>
-            <th> نام خانوادگی </th>
-            <th> شماره تماس </th>
-            <th> آدرس </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @for (item of data; track $index) {
-             <tr>
-            <td>  {{item.id}} </td>
-            <td>  {{item.name}} </td>
-            <td> {{item.family}} </td>
-            <td>  {{item.tel}} </td>
-            <td> {{item.adress}}  </td>
-            <td>
-                <button (click)="edit(item)" class="primary"> ویرایش </button>
-                <button (click)="remove(item)" class="primary"> حذف </button>
-            </td>
-        </tr>
-        }
-       
-    </tbody>
-</table>
-}
-@else {
-    @if (state=='remove') {
-    <div class="alert">
-        آیا از حذف این مخاطب اطمینان دارید؟
-    </div>
-    }
-   
-<form (ngSubmit)="save()">
-    <div>
+<my-crud 
+[mystate]="state"
+[columns]="membercolumns"
+[mydata]="data"
+(onAdd)="add()"
+(onCancel)="cancel()"
+(onEdit)="edit($event)"
+(onRemove)="remove($event)"
+(onSave)="save()">
+
+   <div>
         <input [disabled]="state=='edit' || state=='remove'" [class.ghofl]="state=='edit'" [(ngModel)]="item.id" id="id" name="id" type="number" placeholder="شناسه">
     </div>
     <div>
@@ -53,8 +24,6 @@
         <input [disabled]="state=='remove'" [(ngModel)]="item.adress" id="adress" name="adress" type="text" placeholder="آدرس">
     </div>
     <div>
-        <button class="primary" type="submit"> تایید </button>
-        <button (click)="cancel()" class="primary" type="button"> انصراف </button>
     </div>
-</form>
-}
+</my-crud>
+

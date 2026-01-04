@@ -1,0 +1,44 @@
+@if (mystate=='list') {
+<div>
+    <button class="primary" (click)="onAdd.emit()"> افزودن </button>
+</div>
+<table>
+    <thead>
+    <tr>
+        @for (item of columns; track $index) {
+        <th>{{item.title}}</th>
+        }
+        <th></th>
+
+    </tr>
+    </thead>
+    <tbody>
+        @for (item of mydata; track $index) {
+        <tr>
+            @for (col of columns; track $index) {
+            <td>{{item[col.field]}}</td>
+            }
+            <td>
+                <button class="primary" (click)="onEdit.emit(item)">ویرایش</button>
+                <button class="primary" (click)="onRemove.emit(item)">حذف</button>
+            </td>
+
+        </tr>
+    }
+    </tbody>
+</table>
+}
+@else {
+     @if (mystate=='remove') {
+    <div class="alert">
+        آیا از حذف این مخاطب اطمینان دارید؟
+    </div>
+     }
+    <form (ngSubmit)="onSave.emit()">
+        <ng-content></ng-content>
+        <div>
+            <button class="primary" (click)="onSave.emit()" type="button">تایید</button>
+            <button class="primary" (click)="onCancel.emit()" type="button">انصراف</button>
+        </div>
+    </form>
+}

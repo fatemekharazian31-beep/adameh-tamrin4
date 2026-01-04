@@ -1,67 +1,43 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MembersService} from './members-service';
 import { Thing } from '../../+public/+shared/+base/base-thing';
+import { BaseCrudPage } from '../../+public/+shared/+base/base-crud-pages';
+import { BaseService } from '../../+public/+shared/+base/base-service';
+import { BaseCrudComponent, column } from "../../+public/+shared/+base/base-crud-component/base-crud-component";
 
 @Component({
   selector: 'app-members',
-  imports: [FormsModule],
+  imports: [FormsModule, BaseCrudComponent],
   templateUrl: './members.html',
   styleUrl: './members.scss',
 })
-export class Members {
-members: any;
-save() {
-  if(this.state=='add') {
-  this.membersService.add(this.item);
-  }
-  else if(this.state=='edit') {
-  this.membersService.edit(this.item);
-  }
-  else if(this.state=='remove') {
-  this.membersService.remove(this.item);
-  }
-  this.dataRefresh();
-  this.state='list';
-}
+export class Members extends BaseCrudPage<membersitem>  implements OnInit {
 ngOnInit(): void {
-this.dataRefresh();
-}
-data:membersitem[]=[];
-item:membersitem={
-  name: '',
-  family: '',
-  adress: '',
-  tel: '',
-  id: 0
-};
-
-private membersService = inject(MembersService);
-state:string='list';
-dataRefresh(){
-  this.data=this.membersService.list();
-}
-add() {
-  this.state='add';
   this.item={
-  name:'',
-  family:'',
-  adress:'',
-  tel:'',
-  id:0
-  };
+    name:'',
+    family:'',
+    tel:'',
+    adress:''
+     }
+  this.dataRefresh();
 }
-edit(members:membersitem){
-  this.item={...members};
-  this.state='edit';
+override setService=inject(MembersService);
+override addprepair(): void {
+  this.item={
+    name:'',
+    family:'',
+    tel:'',
+    adress:''
+  }
 }
-remove(members: membersitem){
-  this.item={...members};
-  this.state='remove';
-}
-cancel(){
-  this.state='list';
-}
+membercolumns:column[]=[
+  {field:'id',title:'شناسه'},
+  {field:'name',title:'نام'},
+  {field:'family',title:'نام خانوادگی'},
+  {field:'tel',title:'تماس'},
+  {field:'adress',title:'آدرس'},
+]
 }
 export interface membersitem extends Thing{
   name:string;
